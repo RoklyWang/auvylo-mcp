@@ -1,4 +1,6 @@
 # Auvylo MCP Server — Deterministic Four Pillars (BaZi) & Western Astrology
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-roklywang-auvylo-mcp-684b8fbd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-roklywang-auvylo-mcp-684b8fbd)
+
 
 Official **Model Context Protocol (MCP)** remote server manifest and integration guide for **[Auvylo](https://auvylo.com)** — a chart-grounded Four Pillars of Destiny (BaZi / Saju) and Western astrology platform available across 25 languages on the [Web](https://auvylo.com/en/) and [Android (Google Play)](https://play.google.com/store/apps/details?id=com.astrosaju.app).
 
