@@ -1,0 +1,135 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Auvylo Deterministic Chart Calculation API",
+    "version": "1.1.0",
+    "description": "OpenAPI 3.1 / Custom GPT Actions schema for Auvylo's deterministic Four Pillars (BaZi/Saju), Western natal chart (Swiss Ephemeris), and luck-cycle calculation endpoints. Free developer tier includes 10 calculation requests/day with an Auvylo API key."
+  },
+  "servers": [
+    {
+      "url": "https://api.auvylo.com/api/v1",
+      "description": "Auvylo primary API endpoint"
+    },
+    {
+      "url": "https://auvylo.com/api/v1",
+      "description": "Auvylo canonical domain alias"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "paths": {
+    "/saju/analyze": {
+      "post": {
+        "operationId": "calculate_saju_chart",
+        "summary": "Calculate a Four Pillars (BaZi / Saju) birth chart",
+        "description": "Computes deterministic Four Pillars (Year, Month, Day, Hour stems & branches), Day Master, Ten Gods, Twelve Phases, Five Elements balance, and current luck context from solar or lunar birth date/time.",
+        "security": [{ "ApiKeyAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/BirthProfile" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Deterministic Four Pillars calculation payload" },
+          "401": { "description": "Missing or invalid X-API-Key" },
+          "429": { "description": "Daily free calculation quota (10/day) exceeded" }
+        }
+      }
+    },
+    "/astro/natal-chart": {
+      "post": {
+        "operationId": "getNatalChart",
+        "summary": "Calculate a Western astrology natal chart (Swiss Ephemeris)",
+        "description": "Computes deterministic planetary longitudes, zodiac signs, houses, angles (Sun/Ascendant), and major natal aspects without LLM hallucination.",
+        "security": [{ "ApiKeyAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["birth_date"],
+                "properties": {
+                  "birth_date": { "type": "string", "format": "date", "example": "1990-01-15" },
+                  "birth_time": { "type": "string", "default": "00:00", "example": "14:30" },
+                  "latitude": { "type": "number", "example": 37.5665 },
+                  "longitude": { "type": "number", "example": 126.978 },
+                  "timezone": { "type": "string", "example": "Asia/Seoul" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Deterministic Western natal chart payload" },
+          "401": { "description": "Missing or invalid X-API-Key" },
+          "429": { "description": "Daily free calculation quota (10/day) exceeded" }
+        }
+      }
+    },
+    "/luck-cycle/current": {
+      "post": {
+        "operationId": "get_current_luck_cycle",
+        "summary": "Calculate current 10-year (Daewoon) and annual luck cycles",
+        "description": "Computes the subject's active 10-year Great Luck pillar and current annual pillar for timing context.",
+        "security": [{ "ApiKeyAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/BirthProfile" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Current Great Luck and Yearly Luck payload" },
+          "401": { "description": "Missing or invalid X-API-Key" },
+          "429": { "description": "Daily free calculation quota (10/day) exceeded" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    },
+    "schemas": {
+      "BirthProfile": {
+        "type": "object",
+        "required": ["birth_date", "gender"],
+        "properties": {
+          "birth_date": { "type": "string", "format": "date", "example": "1990-01-15" },
+          "birth_time": { "type": "string", "default": "00:00", "example": "14:30" },
+          "birth_time_precision": {
+            "type": "string",
+            "enum": ["unknown", "approximate", "exact"],
+            "default": "unknown"
+          },
+          "calendar_type": {
+            "type": "string",
+            "enum": ["solar", "lunar"],
+            "default": "solar"
+          },
+          "gender": {
+            "type": "string",
+            "enum": ["male", "female"]
+          },
+          "locale": {
+            "type": "string",
+            "default": "en"
+          }
+        }
+      }
+    }
+  }
+}

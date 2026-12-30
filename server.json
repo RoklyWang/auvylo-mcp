@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.RoklyWang/auvylo-mcp",
+  "title": "Auvylo — Four Pillars (BaZi) & Astrology",
+  "description": "Deterministic Four Pillars (BaZi/Saju), Swiss Ephemeris natal chart, and luck-cycle MCP tools.",
+  "websiteUrl": "https://auvylo.com",
+  "repository": {
+    "url": "https://github.com/RoklyWang/auvylo-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.auvylo.com/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Auvylo developer API key from https://auvylo.com/developer (or connect via OAuth 2.1)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
