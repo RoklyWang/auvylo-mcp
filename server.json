@@ -17,7 +17,6 @@
         {
           "name": "X-API-Key",
           "description": "Auvylo developer API key from https://auvylo.com/developer (or connect via OAuth 2.1)",
-          "isRequired": false,
           "isSecret": true
         }
       ]
