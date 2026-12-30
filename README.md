@@ -3,6 +3,7 @@
 Official **Model Context Protocol (MCP)** remote server manifest and integration guide for **[Auvylo](https://auvylo.com)** — a chart-grounded Four Pillars of Destiny (BaZi / Saju) and Western astrology platform available across 25 languages on the [Web](https://auvylo.com/en/) and [Android (Google Play)](https://play.google.com/store/apps/details?id=com.astrosaju.app).
 
 - **Remote MCP Endpoint (Streamable HTTP JSON-RPC, `2025-11-25`)**: `https://api.auvylo.com/mcp`
+- **Official MCP Registry ID**: [`io.github.RoklyWang/auvylo-mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.RoklyWang/auvylo-mcp)
 - **API & MCP Documentation**: [https://auvylo.com/api-docs/](https://auvylo.com/api-docs/)
 - **Developer API Key Console**: [https://auvylo.com/developer](https://auvylo.com/developer)
 - **OpenAPI 3.1 / GPT Actions Schema**: [`openapi-gpt-actions.json`](./openapi-gpt-actions.json) (`https://api.auvylo.com/openapi-gpt-actions.json`)
